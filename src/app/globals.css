@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap");
+
+:root {
+  --gold: #f4c56a;
+  --gold-glow: rgba(244, 197, 106, 0.35);
+  --bg-main: #020617;
+  --bg-deep: #01030a;
+  --glass: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at top, rgba(244, 197, 106, 0.12), transparent 40%),
+    linear-gradient(180deg, var(--bg-main), var(--bg-deep));
+  color: white;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 20px 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  display: flex;
+  gap: 36px;
+}
+
+nav a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
+
+.nav-button {
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), #ffd98a);
+  color: black;
+  font-weight: 700;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  padding: 200px 24px 140px;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(52px, 6.5vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--gold), #ffe4a8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px var(--gold-glow);
+}
+
+.hero p {
+  max-width: 860px;
+  margin: 36px auto 0;
+  font-size: 22px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* SECTIONS */
+.section {
+  padding: 160px 72px;
+  position: relative;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+.section.dark {
+  background: linear-gradient(180deg, #01030a, #020617);
+}
+
+.section h2 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(40px, 4.5vw, 54px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 42px;
+}
+
+.card {
+  padding: 42px;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-14px) scale(1.02);
+}
+
+.card h3 {
+  font-family: "Sora", sans-serif;
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.card p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+}
+
+/* TIMELINE */
+.timeline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.step {
+  padding: 18px 32px;
+  border-radius: 999px;
+  background: rgba(244, 197, 106, 0.1);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+  padding: 48px;
+  background: #020617;
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
